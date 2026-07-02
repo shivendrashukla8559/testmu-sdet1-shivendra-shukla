@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TestFlow Manager | Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Regression command center</p>
+        <h1>TestFlow Manager</h1>
+      </div>
+      <div class="user-strip">
+        <span data-testid="user-role"></span>
+        <button data-testid="expire-session-button" class="secondary" type="button">Expire Session</button>
+        <button data-testid="logout-button" class="secondary" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <p data-testid="session-message" class="message error" hidden></p>
+
+      <section class="summary-band" aria-label="Dashboard overview">
+        <div class="summary-copy">
+          <p class="eyebrow">Sprint health</p>
+          <h2>Regression suite overview</h2>
+          <p class="muted">Live seed data, role-aware widgets, CRUD test cases, and AI-powered failure triage in one workspace.</p>
+        </div>
+        <div class="widget-grid">
+          <article class="metric">
+            <span>Total Test Cases</span>
+            <strong data-testid="total-widget">0</strong>
+          </article>
+          <article class="metric">
+            <span>Passed Tests</span>
+            <strong data-testid="passed-widget">0</strong>
+          </article>
+          <article class="metric">
+            <span>Failed Tests</span>
+            <strong data-testid="failed-widget">0</strong>
+          </article>
+          <article data-testid="admin-widget" class="metric admin-metric" hidden>
+            <span>Admin Risk Review</span>
+            <strong>3</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="work-grid">
+        <section class="panel test-editor" aria-label="Test case editor">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Test inventory</p>
+              <h2 data-testid="form-title">Create test case</h2>
+            </div>
+            <button data-testid="reset-form-button" class="secondary" type="button">New</button>
+          </div>
+          <form id="testcase-form" class="form-grid">
+            <input data-testid="testcase-id-input" name="id" type="hidden" />
+            <label class="wide">
+              Title
+              <input data-testid="testcase-title-input" name="title" type="text" minlength="5" required />
+            </label>
+            <label>
+              Module
+              <input data-testid="testcase-module-input" name="module" type="text" required />
+            </label>
+            <label>
+              Priority
+              <select data-testid="testcase-priority-select" name="priority" required>
+                <option value="P0">P0</option>
+                <option value="P1">P1</option>
+                <option value="P2">P2</option>
+                <option value="P3">P3</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select data-testid="testcase-status-select" name="status" required>
+                <option value="passed">Passed</option>
+                <option value="failed">Failed</option>
+                <option value="blocked">Blocked</option>
+                <option value="not_run">Not run</option>
+              </select>
+            </label>
+            <div class="form-actions wide">
+              <button data-testid="save-testcase-button" type="submit">Save Test Case</button>
+              <p data-testid="testcase-message" class="message success" hidden></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel ai-panel" aria-label="AI failure explainer">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">AI copilot</p>
+              <h2>Failure Explainer</h2>
+            </div>
+            <span data-testid="ai-mode-badge" class="mode-badge">Checking</span>
+          </div>
+          <form id="ai-form" class="ai-form">
+            <label>
+              Failed test
+              <input data-testid="ai-test-title-input" name="testTitle" type="text" value="Dashboard total should match seeded data" />
+            </label>
+            <div class="split-fields">
+              <label>
+                Expected
+                <input data-testid="ai-expected-input" name="expected" type="text" value="999" />
+              </label>
+              <label>
+                Actual
+                <input data-testid="ai-actual-input" name="actual" type="text" value="12" />
+              </label>
+            </div>
+            <label>
+              Error
+              <textarea data-testid="ai-error-input" name="errorMessage" required>Expected Total Test Cases to equal 999, but dashboard showed 12.</textarea>
+            </label>
+            <div class="form-actions">
+              <button data-testid="analyze-failure-button" type="submit">Analyze Failure</button>
+              <button data-testid="load-demo-failure-button" class="secondary" type="button">Demo Data</button>
+            </div>
+          </form>
+          <article data-testid="ai-result" class="ai-result" hidden>
+            <div class="result-header">
+              <span data-testid="ai-classification" class="status-pill status-blocked"></span>
+              <span data-testid="ai-confidence" class="mode-badge"></span>
+            </div>
+            <h3 data-testid="ai-summary"></h3>
+            <p data-testid="ai-root-cause"></p>
+            <p data-testid="ai-fix"></p>
+          </article>
+          <div class="history-list" data-testid="ai-history"></div>
+        </section>
+      </section>
+
+      <section class="toolbar">
+        <label>
+          Status
+          <select data-testid="status-filter">
+            <option value="">All</option>
+            <option value="passed">Passed</option>
+            <option value="failed">Failed</option>
+            <option value="blocked">Blocked</option>
+            <option value="not_run">Not run</option>
+          </select>
+        </label>
+        <label>
+          Sort
+          <select data-testid="sort-select">
+            <option value="createdAt">Created date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="table-wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Execution ledger</p>
+            <h2>Recent Executions</h2>
+          </div>
+          <span data-testid="table-count"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Module</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody data-testid="executions-table-body"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

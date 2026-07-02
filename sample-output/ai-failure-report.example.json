@@ -1,0 +1,25 @@
+{
+  "example": true,
+  "generatedAt": "2026-07-02T08:08:03.582Z",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "promptVersion": "failure-explainer-v2",
+  "schemaVersion": "ai-failure-report-schema-v1",
+  "latencyMs": 3257,
+  "fallbackUsed": false,
+  "validation": {
+    "valid": true,
+    "warnings": []
+  },
+  "failure_type": "test_script_issue",
+  "summary": "Dashboard widget assertion failed due to a mismatch between expected value '999' and actual value '12'.",
+  "probable_root_cause": "The test is asserting against a hardcoded value '999' that does not match the current state of the application data, which is returning '12'.",
+  "suggested_fix": "Update the test expectation to match the current application state or implement dynamic data retrieval to ensure the test assertion aligns with the actual dashboard widget count.",
+  "evidence": [
+    "Expected value: '999'",
+    "Received value: '12'",
+    "Context note: Intentional failure used for demonstration purposes"
+  ],
+  "confidence": "high",
+  "recommended_owner": "qa"
+}

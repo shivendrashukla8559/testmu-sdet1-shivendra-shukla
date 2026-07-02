@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+playwright-report
+test-results
+sample-output/ai-failure-report.json
+sample-output/ai-failure-report.md
+sample-output/demo-videos/

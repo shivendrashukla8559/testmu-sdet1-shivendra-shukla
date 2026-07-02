@@ -1,0 +1,37 @@
+{
+  "name": "testmu-sdet1-shivendra-shukla",
+  "version": "1.0.0",
+  "description": "AI Regression Copilot for a Mini Test Management Platform",
+  "main": "app/server.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx app/server.ts",
+    "test": "npm run build && node scripts/run-playwright.cjs tests/ui tests/api",
+    "test:ui": "npm run build && node scripts/run-playwright.cjs tests/ui",
+    "test:api": "npm run build && node scripts/run-playwright.cjs tests/api",
+    "test:ai": "npm run build && node scripts/run-playwright.cjs tests/ai --project=chromium",
+    "test:ci": "npm run build && node scripts/run-playwright.cjs tests/ui tests/api --project=chromium",
+    "demo:video": "npm run build && node scripts/record-demo.cjs",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "sdet",
+    "ai-testing",
+    "gemini",
+    "openai"
+  ],
+  "author": "Shivendra Shukla",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.53.2",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.10",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.0.1",
+    "express": "^5.1.0"
+  }
+}
